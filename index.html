@@ -20,26 +20,14 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     height: 100dvh;
     overflow: hidden;
   }
-  header {
-    text-align: center;
-    padding: 12px 16px 4px;
-    font-size: 0.9rem;
-    color: #adb5bd;
-  }
-  header strong {
-    color: #fff;
-    display: block;
-    font-size: 1.05rem;
-    margin-bottom: 2px;
-  }
   #compass-wrapper {
     position: relative;
-    width: min(92vw, 400px);
-    height: min(74dvh, 520px);
+    width: min(94vw, 420px);
+    height: min(88dvh, 560px);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -52,7 +40,7 @@
   #start-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(18, 20, 23, 0.95);
+    background: rgba(18, 20, 23, 0.96);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -62,15 +50,22 @@
     z-index: 10;
   }
   #start-overlay h2 {
-    margin: 0 0 10px;
+    margin: 0 0 12px;
     font-size: 1.4rem;
   }
   #start-overlay p {
     color: #ced4da;
-    max-width: 320px;
+    max-width: 310px;
     line-height: 1.45;
-    margin-bottom: 24px;
+    margin-bottom: 22px;
     font-size: 0.95rem;
+  }
+  #status-msg {
+    color: #ffd43b;
+    font-size: 0.85rem;
+    max-width: 310px;
+    margin-top: 14px;
+    min-height: 1.2em;
   }
   button {
     background: #e03131;
@@ -86,26 +81,16 @@
   button:active {
     transform: scale(0.97);
   }
-  footer {
-    padding: 8px 16px 14px;
-    font-size: 0.8rem;
-    color: #868e96;
-    text-align: center;
-  }
 </style>
 </head>
 <body>
 
 <div id="start-overlay">
   <h2>Orienteering Compass</h2>
-  <p>1. Drag the outer degree ring to set your bearing at the top index line.<br><br>2. Hold phone flat and turn your body until the red needle sits inside the red orienting arrow.</p>
-  <button id="start-btn">Enable Compass Sensor</button>
+  <p>Hold phone flat and away from magnetic cases.</p>
+  <button id="start-btn" type="button">Enable Compass Sensor</button>
+  <div id="status-msg"></div>
 </div>
-
-<header>
-  <strong>1. Turn Dial &rarr; 2. Put Red in the Shed</strong>
-  Drag the outer bezel ring to set bearing
-</header>
 
 <div id="compass-wrapper">
   <svg id="compass-svg" viewBox="0 0 320 440">
@@ -115,58 +100,40 @@
       </filter>
     </defs>
 
-    <!-- Baseplate (Fixed) -->
     <rect x="35" y="15" width="250" height="410" rx="18" fill="rgba(255, 255, 255, 0.12)" stroke="rgba(255, 255, 255, 0.45)" stroke-width="2.5" filter="url(#shadow)"/>
-    
-    <!-- Ruler ticks on left edge of baseplate -->
     <g id="ruler-ticks" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"></g>
 
-    <!-- Direction of Travel Arrow (Fixed on Baseplate) -->
     <line x1="160" y1="125" x2="160" y2="32" stroke="#ff6b6b" stroke-width="4" stroke-linecap="round"/>
     <polygon points="160,22 151,40 169,40" fill="#ff6b6b"/>
     
-    <!-- Index Line (Where user reads the set bearing) -->
     <line x1="160" y1="138" x2="160" y2="118" stroke="#ffd43b" stroke-width="4" stroke-linecap="round"/>
 
-    <!-- Rotating Housing / Bezel Group (Center at 160, 265) -->
     <g id="bezel-group" transform="translate(160, 265)">
-      <!-- Housing background -->
-      <circle cx="0" cy="0" r="126" fill="#212529" stroke="#adb5bd" stroke-width="4"/>
-      <circle cx="0" cy="0" r="98" fill="#181b1e" stroke="#495057" stroke-width="1.5"/>
+      <circle cx="0" cy="0" r="130" fill="#212529" stroke="#adb5bd" stroke-width="4"/>
+      <circle cx="0" cy="0" r="92" fill="#181b1e" stroke="#495057" stroke-width="1.5"/>
 
-      <!-- Orienting Lines ("Meridian Lines" inside capsule) -->
-      <line x1="-45" y1="-82" x2="-45" y2="82" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
-      <line x1="45" y1="-82" x2="45" y2="82" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
-      <line x1="-22" y1="-92" x2="-22" y2="92" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
-      <line x1="22" y1="-92" x2="22" y2="92" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+      <line x1="-44" y1="-78" x2="-44" y2="78" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+      <line x1="44" y1="-78" x2="44" y2="78" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+      <line x1="-22" y1="-87" x2="-22" y2="87" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+      <line x1="22" y1="-87" x2="22" y2="87" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
 
-      <!-- Orienting Arrow ("The Shed" - points to N on bezel) -->
-      <polygon points="0,-88 -16,-56 -8,-56 -8,75 8,75 8,-56 16,-56" fill="none" stroke="#ff4d4d" stroke-width="3" stroke-linejoin="round"/>
-      <!-- Red North indicator gate on Shed -->
-      <line x1="-13" y1="-62" x2="0" y2="-88" stroke="#ff4d4d" stroke-width="4.5" stroke-linecap="round"/>
-      <line x1="13" y1="-62" x2="0" y2="-88" stroke="#ff4d4d" stroke-width="4.5" stroke-linecap="round"/>
+      <polygon points="0,-82 -15,-52 -7,-52 -7,70 7,70 7,-52 15,-52" fill="none" stroke="#ff4d4d" stroke-width="3" stroke-linejoin="round"/>
+      <line x1="-12" y1="-58" x2="0" y2="-82" stroke="#ff4d4d" stroke-width="4.5" stroke-linecap="round"/>
+      <line x1="12" y1="-58" x2="0" y2="-82" stroke="#ff4d4d" stroke-width="4.5" stroke-linecap="round"/>
 
-      <!-- Degree ticks & labels injected by JS -->
       <g id="bezel-markings"></g>
     </g>
 
-    <!-- Live Magnetic Needle Group (Center at 160, 265) -->
     <g id="needle-group" transform="translate(160, 265)">
-      <!-- South (White) Half -->
-      <polygon points="0,82 -9,0 9,0" fill="#f8f9fa" stroke="#adb5bd" stroke-width="0.5"/>
-      <!-- North (Red) Half ("Red Fred") -->
-      <polygon points="0,-82 -9,0 9,0" fill="#e03131" stroke="#ffa8a8" stroke-width="0.5"/>
-      <!-- Center Pivot Pin -->
+      <polygon points="0,76 -9,0 9,0" fill="#f8f9fa" stroke="#adb5bd" stroke-width="0.5"/>
+      <polygon points="0,-76 -9,0 9,0" fill="#e03131" stroke="#ffa8a8" stroke-width="0.5"/>
       <circle cx="0" cy="0" r="7" fill="#343a40" stroke="#dee2e6" stroke-width="2"/>
     </g>
   </svg>
 </div>
 
-<footer>
-  Keep phone flat &amp; away from magnetic cases
-</footer>
-
 <script>
+  const SVG_NS = ['http:', '', 'www.w3.org', '2000', 'svg'].join('/');
   const bezelMarkings = document.getElementById('bezel-markings');
   const rulerTicks = document.getElementById('ruler-ticks');
   const bezelGroup = document.getElementById('bezel-group');
@@ -174,14 +141,19 @@
   const svg = document.getElementById('compass-svg');
   const startOverlay = document.getElementById('start-overlay');
   const startBtn = document.getElementById('start-btn');
+  const statusMsg = document.getElementById('status-msg');
 
-  // 1. Draw Bezel Ticks (every 2 degrees, major every 20 degrees) & Cardinal Letters
+  if (!window.isSecureContext) {
+    statusMsg.textContent = 'Warning: Phone compass sensors require an HTTPS web link.';
+  }
+
+  // Draw Bezel Ticks (every 2 deg) & Numbers every 10 deg + N/E/S/W
   const cardinals = { 0: 'N', 90: 'E', 180: 'S', 270: 'W' };
   for (let deg = 0; deg < 360; deg += 2) {
-    const isMajor = deg % 20 === 0;
     const isTen = deg % 10 === 0;
-    const rOuter = 123;
-    const rInner = isMajor ? 111 : (isTen ? 115 : 118);
+    const isFive = deg % 5 === 0;
+    const rOuter = 127;
+    const rInner = isTen ? 114 : (isFive ? 118 : 121);
 
     const rad = (deg - 90) * (Math.PI / 180);
     const x1 = Math.cos(rad) * rInner;
@@ -189,43 +161,40 @@
     const x2 = Math.cos(rad) * rOuter;
     const y2 = Math.sin(rad) * rOuter;
 
-    const line = document.createElementNS('http://w3.org', 'line');
+    const line = document.createElementNS(SVG_NS, 'line');
     line.setAttribute('x1', x1);
     line.setAttribute('y1', y1);
     line.setAttribute('x2', x2);
     line.setAttribute('y2', y2);
     line.setAttribute('stroke', deg === 0 ? '#ff4d4d' : '#e9ecef');
-    line.setAttribute('stroke-width', isMajor ? '2.2' : '1');
+    line.setAttribute('stroke-width', isTen ? '2.2' : '1');
     bezelMarkings.appendChild(line);
 
-    if (isMajor) {
+    if (isTen) {
       const labelText = cardinals[deg] !== undefined ? cardinals[deg] : deg.toString();
-      const text = document.createElementNS('http://w3.org', 'text');
-      const rText = 102;
-      text.setAttribute('x', 0);
-      text.setAttribute('y', -rText);
+      const text = document.createElementNS(SVG_NS, 'text');
+      text.setAttribute('x', '0');
+      text.setAttribute('y', '-99');
       text.setAttribute('fill', deg === 0 ? '#ff4d4d' : '#f8f9fa');
-      text.setAttribute('font-size', cardinals[deg] ? '13' : '10.5');
+      text.setAttribute('font-size', cardinals[deg] ? '12.5' : '9');
       text.setAttribute('font-weight', cardinals[deg] ? '700' : '600');
       text.setAttribute('text-anchor', 'middle');
-      text.setAttribute('transform', `rotate(${deg})`);
+      text.setAttribute('transform', 'rotate(' + deg + ')');
       text.textContent = labelText;
       bezelMarkings.appendChild(text);
     }
   }
 
-  // Draw decorative mm-style ruler ticks on baseplate edge
   for (let y = 30; y <= 410; y += 8) {
     const isMajor = (y - 30) % 40 === 0;
-    const tick = document.createElementNS('http://w3.org', 'line');
-    tick.setAttribute('x1', 35);
+    const tick = document.createElementNS(SVG_NS, 'line');
+    tick.setAttribute('x1', '35');
     tick.setAttribute('y1', y);
-    tick.setAttribute('x2', isMajor ? 49 : 43);
+    tick.setAttribute('x2', isMajor ? '49' : '43');
     tick.setAttribute('y2', y);
     rulerTicks.appendChild(tick);
   }
 
-  // 2. Interactive Bezel Drag Rotation
   let bezelAngle = 0;
   let isDragging = false;
   let dragStartAngle = 0;
@@ -233,80 +202,82 @@
 
   function getPointerAngle(clientX, clientY) {
     const rect = svg.getBoundingClientRect();
-    // Center of bezel in SVG coordinates is (160, 265) out of viewBox (320, 440)
     const centerX = rect.left + (160 / 320) * rect.width;
     const centerY = rect.top + (265 / 440) * rect.height;
     return Math.atan2(clientY - centerY, clientX - centerX) * (180 / Math.PI);
   }
 
-  bezelGroup.addEventListener('pointerdown', (e) => {
+  bezelGroup.addEventListener('pointerdown', function(e) {
     isDragging = true;
     bezelGroup.setPointerCapture(e.pointerId);
     dragStartAngle = getPointerAngle(e.clientX, e.clientY);
     bezelStartAngle = bezelAngle;
   });
 
-  bezelGroup.addEventListener('pointermove', (e) => {
+  bezelGroup.addEventListener('pointermove', function(e) {
     if (!isDragging) return;
     const currentAngle = getPointerAngle(e.clientX, e.clientY);
     bezelAngle = (bezelStartAngle + (currentAngle - dragStartAngle)) % 360;
-    bezelGroup.setAttribute('transform', `translate(160, 265) rotate(${bezelAngle})`);
+    bezelGroup.setAttribute('transform', 'translate(160, 265) rotate(' + bezelAngle + ')');
   });
 
-  bezelGroup.addEventListener('pointerup', (e) => {
+  bezelGroup.addEventListener('pointerup', function(e) {
     isDragging = false;
     bezelGroup.releasePointerCapture(e.pointerId);
   });
 
-  // 3. Live Magnetometer Orientation & Smoothing
+  let targetNeedleAngle = 0;
   let currentNeedleAngle = 0;
+  let hasSensorReading = false;
 
   function handleOrientation(event) {
     let heading = null;
-
-    // iOS WebKit provides true/magnetic compass heading directly
     if (typeof event.webkitCompassHeading === 'number') {
       heading = event.webkitCompassHeading;
-    } 
-    // Android Chrome absolute orientation
-    else if (event.alpha !== null) {
+    } else if (event.alpha !== null) {
       heading = 360 - event.alpha;
     }
-
     if (heading === null || isNaN(heading)) return;
 
-    // Needle points toward Magnetic North (-heading relative to top of phone)
-    const targetAngle = -heading;
-
-    // Shortest-path angular interpolation so needle never spins 360° across North
-    let diff = ((targetAngle - currentNeedleAngle + 540) % 360) - 180;
-    currentNeedleAngle += diff * 0.25;
-
-    needleGroup.setAttribute('transform', `translate(160, 265) rotate(${currentNeedleAngle})`);
+    targetNeedleAngle = -heading;
+    if (!hasSensorReading) {
+      currentNeedleAngle = targetNeedleAngle;
+      hasSensorReading = true;
+    }
   }
 
-startBtn.addEventListener('click', async () => {
-// Request permission on iOS 13+
-if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
-try {
-const permission = await DeviceOrientationEvent.requestPermission();
-if (permission !== 'granted') {
-alert('Compass permission was denied. Please enable Motion & Orientation access in Safari settings.');
-return;
-}
-} catch (err) {
-alert('Error requesting compass permission: ' + err);
-return;
-}
-}
-// Listen to absolute orientation first (Android), fallback to standard (iOS)
-if ('ondeviceorientationabsolute' in window) {
-window.addEventListener('deviceorientationabsolute', handleOrientation, true);
-} else {
-window.addEventListener('deviceorientation', handleOrientation, true);
-}
-startOverlay.style.display = 'none';
-});
+  // Heavy liquid damping (0.03) for slow, calm needle movement
+  function animateNeedle() {
+    if (hasSensorReading) {
+      let diff = ((targetNeedleAngle - currentNeedleAngle + 540) % 360) - 180;
+      currentNeedleAngle += diff * 0.03;
+      needleGroup.setAttribute('transform', 'translate(160, 265) rotate(' + currentNeedleAngle.toFixed(2) + ')');
+    }
+    requestAnimationFrame(animateNeedle);
+  }
+  requestAnimationFrame(animateNeedle);
+
+  async function enableCompass() {
+    try {
+      if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+        const permission = await DeviceOrientationEvent.requestPermission();
+        if (permission !== 'granted') {
+          statusMsg.textContent = 'Permission denied. Reload over HTTPS and tap Allow.';
+          return;
+        }
+      }
+      if ('ondeviceorientationabsolute' in window) {
+        window.addEventListener('deviceorientationabsolute', handleOrientation, true);
+      } else {
+        window.addEventListener('deviceorientation', handleOrientation, true);
+      }
+      startOverlay.style.display = 'none';
+    } catch (err) {
+      statusMsg.textContent = 'Sensor error: ' + err.message;
+    }
+  }
+
+  startBtn.addEventListener('click', enableCompass);
 </script>
 </body>
 </html>
